@@ -77,7 +77,7 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
               {cake.tagline}
             </p>
 
-            <h1 className="font-serif text-3xl min-[375px]:text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-tight text-[#FAF7F0] drop-shadow-sm">
+            <h1 className="font-serif text-3xl min-[375px]:text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.14] tracking-tight text-[#FAF7F0] drop-shadow-sm">
               {HERO_LINES.map((line, idx) => (
                 <span key={line.text} className="block overflow-hidden">
                   <motion.span

@@ -12,9 +12,9 @@
   --color-charcoal: #252329;
   --color-muted: #5C555B;
 
-  --font-serif: "Merriweather", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Open Sans", "Noto Sans Tamil", Arial, Helvetica, sans-serif;
-  --font-tamil: "Noto Sans Tamil", "Open Sans", sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Lato", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Lato", sans-serif;
 }
 
 @layer base {

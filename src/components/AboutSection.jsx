@@ -1,49 +1,24 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Calendar, Ticket, MapPin, Building2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { eventConfig } from '../config/eventConfig';
 import { EditorialImage } from './EditorialImage';
 import { SectionHeader } from './SectionHeader';
+import { RegistrationButton } from './RegistrationButton';
 
 const BILINGUAL_QUOTES = {
   ta: {
     heading: 'வளரும் வணிகம்! உயரும் மகளிர்!',
-    question: 'உங்கள் தொழிலை அடுத்த கட்டத்திற்கு எடுத்துச் செல்ல தயாரா?',
-    body: 'உங்கள் அனுபவங்களைப் பகிருங்கள். புதிய தொடர்புகளை உருவாக்குங்கள். தொழில் வளர்ச்சிக்கான வழிகளை அறிந்து கொள்ளுங்கள்.',
+    sub: 'உங்கள் தொழிலை அடுத்த கட்டத்திற்கு எடுத்துச் செல்ல தயாரா? உங்கள் அனுபவங்களைப் பகிருங்கள். புதிய தொடர்புகளை உருவாக்குங்கள். தொழில் வளர்ச்சிக்கான வழிகளை அறிந்து கொள்ளுங்கள்.',
   },
   en: {
     heading: 'Thriving Business! Rising Women!',
-    question: 'Are you ready to take your business to the next level?',
-    body: 'Share your experiences. Build new connections. Discover practical pathways for business growth.',
+    sub: 'Ready to take your business to the next level? Share your experiences, build new connections, and discover practical pathways for growth.',
   },
 };
 
 export function AboutSection() {
   const [lang, setLang] = useState('ta');
   const activeQuote = BILINGUAL_QUOTES[lang];
-
-  const details = [
-    {
-      icon: Calendar,
-      label: 'Event Date',
-      value: `${eventConfig.eventDate} (${eventConfig.eventDateNumeric})`,
-    },
-    {
-      icon: Ticket,
-      label: 'Entry & Registration',
-      value: `${eventConfig.entryLabel} (Pre-Registration Mandatory)`,
-    },
-    {
-      icon: MapPin,
-      label: 'Venue',
-      value: eventConfig.venue,
-    },
-    {
-      icon: Building2,
-      label: 'Organized By',
-      value: `${eventConfig.organizer}: "${eventConfig.organizerTagline}"`,
-    },
-  ];
 
   return (
     <section
@@ -52,7 +27,7 @@ export function AboutSection() {
     >
       <div className="page-shell">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Editorial Narrative */}
+          {/* Left Column: Clean, Minimal Editorial Copy */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             <SectionHeader
               eyebrow="About the Event | First Edition"
@@ -60,19 +35,34 @@ export function AboutSection() {
               align="left"
             />
 
-            {/* Humanized Bilingual Invitation Block */}
-            <div className="mt-6 border-l-4 border-[#641C32] bg-white px-5 py-4 sm:px-6 sm:py-5 border-y border-r border-y-[#E6DFD3] border-r-[#E6DFD3]">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <span className="text-xs font-bold uppercase text-[#842D49]">
-                  From the Official Invitation
-                </span>
-                <div className="flex items-center gap-3 text-xs font-bold">
+            <div className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-[#4A4449]">
+              <p className="text-base sm:text-lg font-semibold text-[#252329]">
+                Entrepreneurship is more than building a business. It is about creating
+                opportunities, transforming ideas into reality, and inspiring the next generation
+                of leaders.
+              </p>
+
+              <p>
+                Presented by <strong>{eventConfig.organizer}</strong> in{' '}
+                <strong>Kovilpatti</strong>, the Women&apos;s Entrepreneurship Meet brings together
+                women entrepreneurs, professionals, innovators, and aspiring founders under one roof
+                to exchange ideas, connect, and grow together.
+              </p>
+            </div>
+
+            {/* Minimal Bilingual Quote Line */}
+            <div className="mt-6 border-l-4 border-[#641C32] pl-4 sm:pl-5 py-1">
+              <div className="flex items-center justify-between gap-4 mb-1.5">
+                <p className="font-tamil text-base sm:text-lg font-bold text-[#641C32]">
+                  {activeQuote.heading}
+                </p>
+                <div className="flex items-center gap-2 text-xs font-bold shrink-0">
                   <button
                     type="button"
                     onClick={() => setLang('ta')}
-                    className={`cursor-pointer pb-0.5 font-tamil transition-colors ${
+                    className={`cursor-pointer font-tamil ${
                       lang === 'ta'
-                        ? 'text-[#641C32] border-b-2 border-[#641C32]'
+                        ? 'text-[#641C32] underline underline-offset-4'
                         : 'text-[#5C555B] hover:text-[#252329]'
                     }`}
                   >
@@ -84,9 +74,9 @@ export function AboutSection() {
                   <button
                     type="button"
                     onClick={() => setLang('en')}
-                    className={`cursor-pointer pb-0.5 transition-colors ${
+                    className={`cursor-pointer ${
                       lang === 'en'
-                        ? 'text-[#641C32] border-b-2 border-[#641C32]'
+                        ? 'text-[#641C32] underline underline-offset-4'
                         : 'text-[#5C555B] hover:text-[#252329]'
                     }`}
                   >
@@ -94,91 +84,38 @@ export function AboutSection() {
                   </button>
                 </div>
               </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={lang}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22 }}
-                  className="font-tamil"
-                >
-                  <p className="text-base sm:text-lg font-bold text-[#641C32]">
-                    {activeQuote.heading}
-                  </p>
-                  <p className="mt-1 text-sm sm:text-base font-semibold text-[#252329]">
-                    {activeQuote.question}
-                  </p>
-                  <p className="mt-1.5 text-xs sm:text-sm text-[#5C555B]">{activeQuote.body}</p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-[#4A4449]">
-              <p className="font-semibold text-[#252329]">
-                Entrepreneurship is more than building a business. It is about creating
-                opportunities, transforming ideas into reality, and inspiring the next generation
-                of leaders.
-              </p>
-
-              <p>
-                Presented by <strong>{eventConfig.organizer}</strong> in{' '}
-                <strong>Kovilpatti</strong>, the Women&apos;s Entrepreneurship Meet (First Edition)
-                brings together passionate women entrepreneurs, professionals, innovators, and
-                aspiring business owners under one roof.
-              </p>
-
-              <p>
-                It is a platform to exchange ideas, build meaningful connections, access business
-                consulting, showcase products, and celebrate the power of women-led enterprises.{' '}
-                <strong>&ldquo;Let&apos;s grow together!&rdquo;</strong>
+              <p className="font-tamil text-sm text-[#5C555B] leading-relaxed">
+                {activeQuote.sub}
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {details.map(({ icon: Icon, label, value }) => (
-                <div
-                  key={label}
-                  className="flex items-start gap-3 rounded bg-white p-4 border border-[#E6DFD3]"
-                >
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#641C32]" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase text-[#842D49]">{label}</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#252329] break-words font-tamil">
-                      {value}
-                    </p>
-                  </div>
-                </div>
-              ))}
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <RegistrationButton variant="burgundy" size="md">
+                Register Now (Free Entry)
+              </RegistrationButton>
+              <span className="font-tamil text-xs sm:text-sm font-semibold text-[#842D49]">
+                Pre-Registration Mandatory | முன்பதிவு கட்டாயம்
+              </span>
             </div>
           </div>
 
-          {/* Right Column: Equal-Height Editorial Photograph */}
+          {/* Right Column: Clean Equal-Height Editorial Portrait */}
           <motion.div
-            initial={{ y: 16 }}
+            initial={{ y: 12 }}
             whileInView={{ y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.65, ease: 'easeOut' }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
             className="lg:col-span-5 flex"
           >
-            <div className="w-full flex flex-col rounded bg-white p-3 border border-[#E6DFD3] shadow-md">
+            <div className="w-full flex flex-col rounded bg-white p-3 border border-[#E6DFD3] shadow-sm">
               <EditorialImage
                 src="/images/about-editorial.jpg"
                 alt="Two accomplished Indian women founders conversing in an executive lounge"
                 fillDesktop
-                className="rounded-xs aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[380px]"
+                className="rounded-xs aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[340px]"
                 eager
                 imgClassName="object-[center_42%] transition-transform duration-700 hover:scale-[1.03]"
               />
-              <div className="pt-3 px-1 pb-1 text-center shrink-0">
-                <p className="text-xs font-bold uppercase text-[#641C32]">
-                  First Edition | Kovilpatti
-                </p>
-                <p className="mt-1 text-sm text-[#5C555B]">
-                  Share experiences, build connections, and elevate your enterprise.
-                </p>
-              </div>
             </div>
           </motion.div>
         </div>

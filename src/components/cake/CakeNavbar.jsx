@@ -128,14 +128,14 @@ export function CakeNavbar({ onNavigateHome }) {
             : 'bg-[#641C32]/75 border-b border-[#FAF7F0]/15 py-3.5'
         }`}
       >
-        <div className="page-shell flex items-center justify-between gap-4">
+        <div className="page-shell flex items-center justify-between gap-3 sm:gap-4">
           <a
             href="#cake-home"
             onClick={(e) => handleNavClick(e, '#cake-home', 'cake-home')}
-            className="flex items-center gap-3 min-w-0"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 xl:flex-initial"
             aria-label={cake.title}
           >
-            <div className="h-10 w-10 shrink-0 rounded-full overflow-hidden border border-[#D5B477] bg-[#2A0B15]">
+            <div className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full overflow-hidden border border-[#D5B477] bg-[#2A0B15]">
               <img
                 src="/images/logo-thezar.jpg"
                 alt="Thezar Events logo"
@@ -143,25 +143,28 @@ export function CakeNavbar({ onNavigateHome }) {
               />
             </div>
 
-            <div className="flex flex-col min-w-0">
+            <div className="flex flex-col">
               <span
-                className={`font-serif text-sm sm:text-base lg:text-lg font-bold truncate transition-colors ${
+                className={`font-serif text-[13px] sm:text-base font-bold leading-tight transition-colors ${
                   scrolled ? 'text-[#641C32]' : 'text-[#FAF7F0]'
                 }`}
               >
                 {cake.title}
               </span>
               <span
-                className={`hidden sm:block text-[11px] font-semibold uppercase tracking-wide transition-colors ${
+                className={`hidden sm:block text-[10px] font-semibold uppercase tracking-wide transition-colors ${
                   scrolled ? 'text-[#5C555B]' : 'text-[#D5B477]'
                 }`}
               >
-                {cake.organizer} | {cake.edition}
+                {cake.organizer} | Kovilpatti
               </span>
             </div>
           </a>
 
-          <nav aria-label="Cake competition navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
+          <nav
+            aria-label="Cake competition navigation"
+            className="hidden xl:flex items-center gap-5 2xl:gap-7"
+          >
             {CAKE_NAV_LINKS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -169,7 +172,7 @@ export function CakeNavbar({ onNavigateHome }) {
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href, item.id)}
-                  className={`relative py-1.5 text-sm font-semibold uppercase tracking-wide whitespace-nowrap transition-colors ${
+                  className={`relative py-1.5 text-xs 2xl:text-sm font-semibold uppercase tracking-wide whitespace-nowrap transition-colors ${
                     scrolled
                       ? isActive
                         ? 'text-[#641C32]'
@@ -207,7 +210,7 @@ export function CakeNavbar({ onNavigateHome }) {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="hidden lg:block">
+            <div className="hidden xl:block">
               <RegistrationButton
                 href={cake.registrationUrl}
                 variant={scrolled ? 'burgundy' : 'gold'}
@@ -224,7 +227,7 @@ export function CakeNavbar({ onNavigateHome }) {
               aria-expanded={mobileOpen}
               aria-controls="cake-mobile-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className={`lg:hidden flex h-10 w-10 items-center justify-center rounded border transition-colors ${
+              className={`xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded border transition-colors ${
                 scrolled
                   ? 'border-[#641C32]/30 text-[#641C32] bg-white hover:bg-[#F1E4E4]'
                   : 'border-[#FAF7F0]/40 text-[#FAF7F0] bg-[#4A1224]/70 hover:bg-[#4A1224]'
@@ -242,7 +245,7 @@ export function CakeNavbar({ onNavigateHome }) {
         />
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile & Tablet Dropdown */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -251,7 +254,7 @@ export function CakeNavbar({ onNavigateHome }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden bg-[#FAF7F0] text-[#252329] border-b-2 border-[#641C32] shadow-xl"
+            className="xl:hidden overflow-hidden bg-[#FAF7F0] text-[#252329] border-b-2 border-[#641C32] shadow-xl"
           >
             <nav aria-label="Cake mobile navigation" className="page-shell flex flex-col py-4">
               {CAKE_NAV_LINKS.map((item) => (
