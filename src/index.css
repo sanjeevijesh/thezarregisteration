@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #641C32;
+  --color-burgundy-dark: #4A1224;
+  --color-wine: #842D49;
+  --color-champagne: #D5B477;
+  --color-champagne-light: #E8D5AE;
+  --color-ivory: #FAF7F0;
+  --color-ivory-deep: #F3EDE0;
+  --color-blush: #F1E4E4;
+  --color-charcoal: #252329;
+  --color-muted: #5C555B;
+
+  --font-serif: "Merriweather", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Open Sans", "Noto Sans Tamil", Arial, Helvetica, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Open Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF7F0;
+    color: #252329;
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+/* Full-width page container with balanced padding from leftmost to rightmost screen edge */
+.page-shell {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page-shell {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #D5B477;
+  outline-offset: 2px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

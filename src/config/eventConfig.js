@@ -1,0 +1,40 @@
+export const eventConfig = {
+  eventName: "Women Entrepreneurs Meetup 2026",
+  subtitle: "Women's Entrepreneurship Meet",
+  edition: "First Edition",
+  locationBadge: "Kovilpatti • கோவில்பட்டி",
+  registrationUrl:
+    "https://script.google.com/macros/s/AKfycbxPtoRbtRFifTpXjzedZyM8diFXp6vgRcoIrMlgLulZ-C7Rrb4xwvKLV6gjadOfLQfqzw/exec",
+  eventDate: "13 December 2026",
+  eventDateNumeric: "13/12/2026",
+  eventTime: "TIME_TO_BE_ANNOUNCED",
+  venue: "Oscar Institute of Science and Management, Kovilpatti",
+  organizer: "THEZAR EVENTS",
+  organizerTagline: "Curate, Coordinate, Celebrate",
+  entryLabel: "FREE ENTRY | அனுமதி இலவசம்",
+  entryNote: "Pre-Registration Mandatory | முன்பதிவு கட்டாயம்",
+  contactEmail: "CONTACT_EMAIL",
+  contactPhone: "+91 97903 51878",
+  instagram: "",
+  linkedin: "",
+  partners: {
+    venuePartner: "Oscar Institute of Science and Management",
+    digitalPartner: "Kaira Technologies",
+  },
+  cakeShowdown: {
+    title: "Cake Competition 2026",
+    edition: "Kovilpatti Edition",
+    tagline: "Kovilpatti, Get Ready for a Sweet Showdown!",
+    subtitle: "A Celebration of Baking, Creativity & Talent!",
+    description:
+      "Showcase your baking talent, bring your creativity to the stage and compete for exciting prizes!",
+    registrationUrl:
+      "https://script.google.com/macros/s/AKfycbxa4C1sdjiJUd6zYaarOZwYD9RbcR7qGZyNos7W9DPCmXGEte6gAikRt7vkmYV_AGpTBQ/exec",
+    fee: "₹100",
+    openTo: ["Home Bakers", "Professionals", "Students", "Baking Enthusiasts"],
+    date: "13 December 2026",
+    venue: "Oscar Institute of Science and Management, Kovilpatti",
+    phone: "+91 97903 51878",
+    organizer: "THEZAR EVENTS",
+  },
+};
