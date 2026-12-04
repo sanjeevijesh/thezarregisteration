@@ -130,17 +130,17 @@ export function Navbar({ onOpenCakePage }) {
             className="flex items-center gap-3 min-w-0"
             aria-label={eventConfig.eventName}
           >
-            <motion.span
-              whileHover={{ rotate: 4, scale: 1.05 }}
+            <motion.div
+              whileHover={{ scale: 1.05 }}
               transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded font-serif text-base font-black border-2 transition-colors ${
-                scrolled
-                  ? 'bg-[#641C32] text-[#D5B477] border-[#641C32]'
-                  : 'bg-[#FAF7F0] text-[#641C32] border-[#D5B477]'
-              }`}
+              className="h-10 w-10 shrink-0 rounded-full overflow-hidden border border-[#D5B477] bg-[#2A0B15]"
             >
-              TE
-            </motion.span>
+              <img
+                src="/images/logo-thezar.jpg"
+                alt="Thezar Events logo"
+                className="h-full w-full object-cover scale-[1.06]"
+              />
+            </motion.div>
 
             <div className="flex flex-col min-w-0">
               <span
