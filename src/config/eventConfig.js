@@ -29,7 +29,7 @@ export const eventConfig = {
     description:
       "Showcase your baking talent, bring your creativity to the stage and compete for exciting prizes!",
     registrationUrl:
-      "https://script.google.com/macros/s/AKfycbyWS9_YLA4VQmGGvrcF0DwjHlsV_SDMxWqZbqFaD5hOhAI7fADnm42Ol8FdZ8aVJ3_f/exec",
+      "https://script.google.com/macros/s/AKfycbw2EQqD2lwOXwuJGmziqH6svfXhhY7GN4AJRyDcjAvcu4NN6B7Z7E240Pt_CBOI2b0tlg/exec",
     fee: "₹100",
     openTo: ["Home Bakers", "Professionals", "Students", "Baking Enthusiasts"],
     date: "13 December 2026",
