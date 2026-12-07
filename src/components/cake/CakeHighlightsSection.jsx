@@ -144,7 +144,7 @@ export function CakeHighlightsSection() {
                           <p className="text-sm font-semibold text-[#641C32]">{item.outcome}</p>
                           <RegistrationButton
                             href={cake.registrationUrl}
-                            variant="burgundy"
+                            variant="gold"
                             size="sm"
                             className="w-full sm:w-auto"
                           >
@@ -199,7 +199,7 @@ export function CakeHighlightsSection() {
                     <div className="mt-5">
                       <RegistrationButton
                         href={cake.registrationUrl}
-                        variant="burgundy"
+                        variant="gold"
                         size="sm"
                       >
                         Register Now ({cake.fee})

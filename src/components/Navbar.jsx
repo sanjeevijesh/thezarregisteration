@@ -211,7 +211,7 @@ export function Navbar({ onOpenCakePage }) {
           <div className="flex items-center gap-3 shrink-0">
             <div className="hidden xl:block">
               <RegistrationButton
-                variant={scrolled ? 'burgundy' : 'gold'}
+                variant="gold"
                 size="sm"
                 showIcon={false}
               >

@@ -148,7 +148,7 @@ export function CakeShowcaseSection({ onOpenCakePage }) {
               </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-4">
-                <RegistrationButton href={cake.registrationUrl} variant="burgundy" size="md">
+                <RegistrationButton href={cake.registrationUrl} variant="gold" size="md">
                   Register Now &amp; Be Part of the Celebration!
                 </RegistrationButton>
                 {onOpenCakePage && (

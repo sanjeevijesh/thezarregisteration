@@ -166,7 +166,7 @@ export function HighlightsSection() {
                             {item.detail}
                           </p>
                           <p className="text-sm font-semibold text-[#641C32]">{item.outcome}</p>
-                          <RegistrationButton variant="burgundy" size="sm" className="w-full sm:w-auto">
+                          <RegistrationButton variant="gold" size="sm" className="w-full sm:w-auto">
                             Register Now
                           </RegistrationButton>
                         </div>
@@ -216,7 +216,7 @@ export function HighlightsSection() {
                     </p>
 
                     <div className="mt-5">
-                      <RegistrationButton variant="burgundy" size="sm">
+                      <RegistrationButton variant="gold" size="sm">
                         Register Now (Free Entry)
                       </RegistrationButton>
                     </div>

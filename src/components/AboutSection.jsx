@@ -90,7 +90,7 @@ export function AboutSection() {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <RegistrationButton variant="burgundy" size="md">
+              <RegistrationButton variant="gold" size="md">
                 Register Now (Free Entry)
               </RegistrationButton>
               <span className="font-tamil text-xs sm:text-sm font-semibold text-[#842D49]">

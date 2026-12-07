@@ -45,8 +45,8 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
 
   return (
     <section ref={heroRef} id="cake-home" className="relative w-full bg-[#641C32] text-[#FAF7F0]">
-      {/* Parallax Banner */}
-      <div className="relative min-h-[82vh] flex items-center justify-center overflow-hidden pt-28 sm:pt-32 pb-16 sm:pb-20">
+      {/* Viewport-fitted parallax banner paired with the gold ticker ribbon at the fold */}
+      <div className="relative min-h-[calc(100svh-40px)] flex items-center justify-center overflow-hidden pt-20 sm:pt-28 lg:pt-32 pb-8 sm:pb-12 lg:pb-14">
         <motion.div
           style={{ y: bgY, scale: bgScale }}
           className="absolute inset-0 will-change-transform"
@@ -68,16 +68,16 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.45 }}
-              className="mb-5 inline-block rounded bg-[#D5B477] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#252329] shadow"
+              className="mb-3 min-[375px]:mb-4 sm:mb-5 inline-block rounded bg-[#D5B477] px-3.5 sm:px-4 py-1.5 text-[10px] min-[375px]:text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#252329] shadow"
             >
               {cake.organizer} | Kovilpatti | {cake.date}
             </motion.div>
 
-            <p className="mb-3 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#D5B477]">
+            <p className="mb-2 min-[375px]:mb-2.5 sm:mb-3 text-[11px] min-[375px]:text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FFE082]">
               {cake.tagline}
             </p>
 
-            <h1 className="font-serif text-3xl min-[375px]:text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.14] tracking-tight text-[#FAF7F0] drop-shadow-sm">
+            <h1 className="font-serif text-[1.22rem] min-[375px]:text-[1.6rem] sm:text-4xl lg:text-5xl xl:text-[3.4rem] font-bold uppercase leading-[1.15] tracking-tight text-[#FAF7F0] drop-shadow-sm">
               {HERO_LINES.map((line, idx) => (
                 <span key={line.text} className="block overflow-hidden">
                   <motion.span
@@ -88,7 +88,7 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
                       delay: 0.14 + idx * 0.11,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className={`block ${line.gold ? 'text-[#D5B477]' : ''}`}
+                    className={`block ${line.gold ? 'text-[#FFE082]' : ''}`}
                   >
                     {line.text}
                   </motion.span>
@@ -101,19 +101,19 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.65, delay: 0.45 }}
-              className="mx-auto my-6 h-1 w-24 bg-[#D5B477] origin-center"
+              className="mx-auto my-3 min-[375px]:my-4 sm:my-6 h-0.5 sm:h-1 w-20 sm:w-24 bg-[#E6B32E] origin-center"
             />
 
-            <p className="text-lg sm:text-2xl font-bold uppercase tracking-wide text-[#D5B477]">
+            <p className="text-sm min-[375px]:text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-wide text-[#FFE082]">
               EXCITING PRIZES AWAIT!
             </p>
 
-            <p className="mx-auto mt-3 max-w-3xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#FAF7F0]/92">
+            <p className="mx-auto mt-2.5 min-[375px]:mt-3.5 sm:mt-4 max-w-3xl text-xs min-[375px]:text-sm sm:text-base lg:text-lg leading-relaxed text-[#FAF7F0]/92">
               {cake.description} Open to Home Bakers, Professionals, Students, and Baking
               Enthusiasts. Registration Fee: <strong>{cake.fee}</strong>.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="mt-4 min-[375px]:mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-2.5 min-[375px]:gap-3.5 sm:gap-4">
               <RegistrationButton
                 href={cake.registrationUrl}
                 variant="gold"
@@ -126,7 +126,7 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
               <a
                 href="#cake-about"
                 onClick={(e) => handleExplore(e, '#cake-about')}
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded border-2 border-[#FAF7F0] bg-transparent px-8 py-3.5 text-sm sm:text-base font-bold uppercase tracking-wide text-[#FAF7F0] transition-colors hover:bg-[#FAF7F0] hover:text-[#641C32]"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded border-2 border-[#FAF7F0] bg-transparent px-7 sm:px-8 py-2.5 sm:py-3.5 text-xs min-[375px]:text-sm sm:text-base font-bold uppercase tracking-wide text-[#FAF7F0] transition-colors hover:bg-[#FAF7F0] hover:text-[#641C32]"
               >
                 Explore Competition
               </a>

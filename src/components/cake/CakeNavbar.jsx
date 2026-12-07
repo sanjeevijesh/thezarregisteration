@@ -213,7 +213,7 @@ export function CakeNavbar({ onNavigateHome }) {
             <div className="hidden xl:block">
               <RegistrationButton
                 href={cake.registrationUrl}
-                variant={scrolled ? 'burgundy' : 'gold'}
+                variant="gold"
                 size="sm"
                 showIcon={false}
               >

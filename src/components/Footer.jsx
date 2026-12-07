@@ -1,4 +1,4 @@
-import { Instagram, Linkedin, Mail, MapPin, Phone, Calendar, ExternalLink } from 'lucide-react';
+import { Instagram, Mail, MapPin, Phone, Calendar, ExternalLink } from 'lucide-react';
 import { eventConfig } from '../config/eventConfig';
 import {
   formatConfigValue,
@@ -30,7 +30,6 @@ export function Footer({ onOpenCakePage }) {
   };
 
   const hasInstagram = isConfiguredUrl(eventConfig.instagram);
-  const hasLinkedin = isConfiguredUrl(eventConfig.linkedin);
   const hasEmail = isRealEmail(eventConfig.contactEmail);
   const hasPhone = isRealPhone(eventConfig.contactPhone);
 
@@ -199,22 +198,11 @@ export function Footer({ onOpenCakePage }) {
                 href={hasInstagram ? eventConfig.instagram : '#contact'}
                 target={hasInstagram ? '_blank' : undefined}
                 rel={hasInstagram ? 'noopener noreferrer' : undefined}
-                aria-label="Instagram"
-                className="inline-flex items-center gap-2 rounded border border-[#FAF7F0]/25 bg-[#1D1B20] px-3.5 py-2 text-xs font-semibold text-[#FAF7F0]/90 hover:border-[#D5B477] hover:text-[#D5B477] transition-colors"
+                aria-label="Instagram @thezar.events"
+                className="inline-flex items-center gap-2 rounded border border-[#FAF7F0]/25 bg-[#1D1B20] px-3.5 py-2.5 text-xs font-semibold text-[#FAF7F0]/90 hover:border-[#D5B477] hover:text-[#D5B477] transition-colors"
               >
-                <Instagram className="h-4 w-4" aria-hidden="true" />
-                <span>{hasInstagram ? 'Instagram' : 'Instagram (Coming Soon)'}</span>
-              </a>
-
-              <a
-                href={hasLinkedin ? eventConfig.linkedin : '#contact'}
-                target={hasLinkedin ? '_blank' : undefined}
-                rel={hasLinkedin ? 'noopener noreferrer' : undefined}
-                aria-label="LinkedIn"
-                className="inline-flex items-center gap-2 rounded border border-[#FAF7F0]/25 bg-[#1D1B20] px-3.5 py-2 text-xs font-semibold text-[#FAF7F0]/90 hover:border-[#D5B477] hover:text-[#D5B477] transition-colors"
-              >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-                <span>{hasLinkedin ? 'LinkedIn' : 'LinkedIn (Coming Soon)'}</span>
+                <Instagram className="h-4 w-4 text-[#D5B477]" aria-hidden="true" />
+                <span>{hasInstagram ? 'Instagram (@thezar.events)' : 'Instagram (Coming Soon)'}</span>
               </a>
             </div>
           </div>

@@ -54,7 +54,7 @@ export function CakeAboutSection({ onNavigateHome }) {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <RegistrationButton href={cake.registrationUrl} variant="burgundy" size="md">
+              <RegistrationButton href={cake.registrationUrl} variant="gold" size="md">
                 Register Now ({cake.fee})
               </RegistrationButton>
               <span className="text-xs text-[#5C555B]">Terms &amp; Conditions Apply.</span>

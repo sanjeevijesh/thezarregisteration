@@ -15,7 +15,7 @@ export const eventConfig = {
   entryNote: "Pre-Registration Mandatory | முன்பதிவு கட்டாயம்",
   contactEmail: "CONTACT_EMAIL",
   contactPhone: "+91 97903 51878",
-  instagram: "",
+  instagram: "https://www.instagram.com/thezar.events?hvrq=d2M1Z244MDJoNzVp",
   linkedin: "",
   partners: {
     venuePartner: "Oscar Institute of Science and Management",
@@ -29,7 +29,7 @@ export const eventConfig = {
     description:
       "Showcase your baking talent, bring your creativity to the stage and compete for exciting prizes!",
     registrationUrl:
-      "https://script.google.com/macros/s/AKfycbxa4C1sdjiJUd6zYaarOZwYD9RbcR7qGZyNos7W9DPCmXGEte6gAikRt7vkmYV_AGpTBQ/exec",
+      "https://script.google.com/macros/s/AKfycbyWS9_YLA4VQmGGvrcF0DwjHlsV_SDMxWqZbqFaD5hOhAI7fADnm42Ol8FdZ8aVJ3_f/exec",
     fee: "₹100",
     openTo: ["Home Bakers", "Professionals", "Students", "Baking Enthusiasts"],
     date: "13 December 2026",
