@@ -158,7 +158,7 @@ export function CakeShowcaseSection({ onOpenCakePage }) {
                       e.preventDefault();
                       onOpenCakePage();
                     }}
-                    className="inline-flex items-center justify-center rounded border-2 border-[#641C32] bg-transparent px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#641C32] hover:bg-[#641C32] hover:text-[#FAF7F0] transition-colors"
+                    className="inline-flex items-center justify-center rounded-full border-2 border-[#641C32] bg-transparent px-6 py-2.5 text-sm font-bold uppercase tracking-wide text-[#641C32] hover:bg-[#641C32] hover:text-[#FAF7F0] transition-all duration-200 hover:-translate-y-0.5"
                   >
                     View Cake Competition Page
                   </a>

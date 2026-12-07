@@ -126,7 +126,7 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
               <a
                 href="#cake-about"
                 onClick={(e) => handleExplore(e, '#cake-about')}
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded border-2 border-[#FAF7F0] bg-transparent px-7 sm:px-8 py-2.5 sm:py-3.5 text-xs min-[375px]:text-sm sm:text-base font-bold uppercase tracking-wide text-[#FAF7F0] transition-colors hover:bg-[#FAF7F0] hover:text-[#641C32]"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border-2 border-[#FAF7F0] bg-transparent px-8 py-2.5 sm:py-3.5 text-xs min-[375px]:text-sm sm:text-base font-bold uppercase tracking-wide text-[#FAF7F0] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAF7F0] hover:text-[#641C32]"
               >
                 Explore Competition
               </a>
