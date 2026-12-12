@@ -12,7 +12,7 @@ import { ROUTES } from '../utils/router';
 
 export function CakeCompetitionPage({ onNavigate }) {
   useEffect(() => {
-    document.title = 'Cake Competition 2026 | Thezar Events, Kovilpatti';
+    document.title = 'Cake Competition 2026 | Kovilpatti & Tirunelveli | Thezar Events';
   }, []);
 
   const handleNavigateHome = () => onNavigate(ROUTES.HOME);

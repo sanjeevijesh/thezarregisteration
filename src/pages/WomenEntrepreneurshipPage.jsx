@@ -14,7 +14,7 @@ import { ROUTES } from '../utils/router';
 
 export function WomenEntrepreneurshipPage({ onNavigate }) {
   useEffect(() => {
-    document.title = 'Women Entrepreneurs Meetup 2026 | Thezar Events, Kovilpatti';
+    document.title = 'Women Entrepreneurs Meetup 2026 | Kovilpatti & Tirunelveli | Thezar Events';
   }, []);
 
   const handleOpenCakePage = () => onNavigate(ROUTES.CAKE_COMPETITION);

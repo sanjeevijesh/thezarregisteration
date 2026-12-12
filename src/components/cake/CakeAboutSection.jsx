@@ -27,8 +27,8 @@ export function CakeAboutSection({ onNavigateHome }) {
               </p>
 
               <p>
-                Presented by <strong>{cake.organizer}</strong> in <strong>Kovilpatti</strong> on{' '}
-                <strong>{cake.date}</strong> alongside the{' '}
+                Presented by <strong>{cake.organizer}</strong> across{' '}
+                <strong>Kovilpatti</strong> and <strong>Tirunelveli</strong> alongside the{' '}
                 <a
                   href="/"
                   onClick={(e) => {
@@ -44,11 +44,13 @@ export function CakeAboutSection({ onNavigateHome }) {
               </p>
             </div>
 
-            <div className="mt-6 border-l-4 border-[#641C32] pl-4 sm:pl-5 py-1 text-sm text-[#252329]">
-              <p className="font-semibold">
-                {cake.date} | {cake.venue}
-              </p>
-              <p className="mt-0.5 text-[#5C555B]">
+            <div className="mt-6 border-l-4 border-[#641C32] pl-4 sm:pl-5 py-1 text-sm text-[#252329] space-y-1">
+              {eventConfig.editions.map((ed) => (
+                <p key={ed.id} className="font-semibold">
+                  {ed.city} ({ed.date}): <span className="font-normal text-[#4A4449]">{ed.venue}</span>
+                </p>
+              ))}
+              <p className="pt-0.5 text-[#5C555B]">
                 Registration Fee: {cake.fee} | Open to Everyone!
               </p>
             </div>

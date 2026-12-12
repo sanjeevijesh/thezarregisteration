@@ -58,9 +58,9 @@ export function Footer({ onOpenCakePage }) {
             </div>
 
             <p className="mt-4 text-sm leading-relaxed text-[#FAF7F0]/80">
-              First Edition gathering in Kovilpatti uniting women entrepreneurs, founders,
-              professionals, and innovators to share experiences, build connections, access
-              consulting, and showcase products.
+              First Edition gatherings in Kovilpatti and Tirunelveli uniting women entrepreneurs,
+              founders, professionals, and innovators to share experiences, build connections,
+              access consulting, and showcase products.
             </p>
 
             <p className="mt-4 font-tamil text-sm font-bold text-[#D5B477]">
@@ -135,10 +135,12 @@ export function Footer({ onOpenCakePage }) {
             <ul className="mt-4 space-y-3 text-sm text-[#FAF7F0]/85">
               <li className="flex items-start gap-2.5">
                 <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#D5B477]" aria-hidden="true" />
-                <span>
-                  {eventConfig.eventDate} ({eventConfig.eventDateNumeric}) | Free Entry
-                  (Pre-Registration Mandatory)
-                </span>
+                <div className="space-y-1">
+                  <span className="block">13 Dec 2026 (Kovilpatti) | 19 Dec 2026 (Tirunelveli)</span>
+                  <span className="block text-xs text-[#FAF7F0]/70">
+                    Free Entry (Pre-Registration Mandatory)
+                  </span>
+                </div>
               </li>
 
               <li className="flex items-start gap-2.5">
@@ -171,7 +173,13 @@ export function Footer({ onOpenCakePage }) {
 
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D5B477]" aria-hidden="true" />
-                <span>{eventConfig.venue}</span>
+                <div className="space-y-1">
+                  {eventConfig.editions.map((ed) => (
+                    <span key={ed.id} className="block">
+                      {ed.venue}
+                    </span>
+                  ))}
+                </div>
               </li>
             </ul>
           </div>
@@ -184,7 +192,7 @@ export function Footer({ onOpenCakePage }) {
 
             <div className="mt-4 space-y-2 text-sm text-[#FAF7F0]/85">
               <p>
-                <strong className="text-[#D5B477]">Venue Partner:</strong>{' '}
+                <strong className="text-[#D5B477]">Venue Partners:</strong>{' '}
                 {eventConfig.partners.venuePartner}
               </p>
               <p>

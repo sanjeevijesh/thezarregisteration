@@ -87,21 +87,23 @@ export function Navbar({ onOpenCakePage }) {
         }`}
       >
         <div className="page-shell flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-[#D5B477]" aria-hidden="true" />
-              {eventConfig.eventDate} ({eventConfig.eventDateNumeric})
+          <div className="flex items-center gap-5 min-w-0">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-[#D5B477]" aria-hidden="true" />
+              <span>13 Dec (Kovilpatti) &amp; 19 Dec 2026 (Tirunelveli)</span>
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#D5B477]" aria-hidden="true" />
-              {eventConfig.venue}
+            <span className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D5B477]" aria-hidden="true" />
+              <span>Oscar Institute, Kovilpatti &amp; AAR Royal Park, Tirunelveli</span>
             </span>
           </div>
-          <div className="flex items-center gap-6">
-            <span className="text-[#D5B477] font-semibold">{eventConfig.entryLabel}</span>
+          <div className="flex items-center gap-5 shrink-0">
+            <span className="text-[#D5B477] font-semibold whitespace-nowrap">
+              {eventConfig.entryLabel}
+            </span>
             <a
               href={`tel:${eventConfig.contactPhone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#D5B477] transition-colors"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#D5B477] transition-colors"
             >
               <Phone className="h-3.5 w-3.5 text-[#D5B477]" aria-hidden="true" />
               {eventConfig.contactPhone}

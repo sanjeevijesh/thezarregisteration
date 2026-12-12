@@ -15,7 +15,7 @@ export function CakeShowcaseSection({ onOpenCakePage }) {
     >
       <div className="page-shell">
         <SectionHeader
-          eyebrow="Co-Hosted Event | Kovilpatti"
+          eyebrow="Co-Hosted Event | Kovilpatti & Tirunelveli"
           title={cake.title}
           subtitle={cake.tagline}
           align="center"
@@ -41,7 +41,7 @@ export function CakeShowcaseSection({ onOpenCakePage }) {
               <div className="w-full flex flex-col rounded bg-[#FAF7F0] p-2.5 border border-[#E5DDD0]">
                 <EditorialImage
                   src="/images/cake-showcase.jpg"
-                  alt="Artisanal celebration cake showcased for Cake Competition 2026 in Kovilpatti"
+                  alt="Artisanal celebration cake showcased for Cake Competition 2026 in Kovilpatti and Tirunelveli"
                   fillDesktop
                   className="rounded-xs aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[320px]"
                   imgClassName="transition-transform duration-700 hover:scale-[1.04]"
@@ -109,17 +109,25 @@ export function CakeShowcaseSection({ onOpenCakePage }) {
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div className="flex items-start gap-3 rounded bg-[#FAF7F0] p-3.5 border border-[#E5DDD0]">
                   <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#641C32]" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs font-bold uppercase text-[#842D49]">Date</p>
-                    <p className="font-semibold text-[#252329]">{cake.date}</p>
+                  <div className="space-y-1">
+                    <p className="text-xs font-bold uppercase text-[#842D49]">Dates</p>
+                    {eventConfig.editions.map((ed) => (
+                      <p key={ed.id} className="font-semibold text-[#252329] leading-snug">
+                        {ed.date} <span className="text-xs text-[#641C32]">({ed.city})</span>
+                      </p>
+                    ))}
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 rounded bg-[#FAF7F0] p-3.5 border border-[#E5DDD0]">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#641C32]" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs font-bold uppercase text-[#842D49]">Venue</p>
-                    <p className="font-semibold text-[#252329]">{cake.venue}</p>
+                  <div className="space-y-1">
+                    <p className="text-xs font-bold uppercase text-[#842D49]">Venues</p>
+                    {eventConfig.editions.map((ed) => (
+                      <p key={ed.id} className="font-semibold text-[#252329] leading-snug">
+                        {ed.venue}
+                      </p>
+                    ))}
                   </div>
                 </div>
 

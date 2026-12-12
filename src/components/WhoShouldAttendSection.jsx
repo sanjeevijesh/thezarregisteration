@@ -51,7 +51,7 @@ const AUDIENCE_ROLES = [
     imgPosition: 'object-[center_78%]',
     gains: [
       'Modernize operations and digital visibility',
-      'Build trusted regional alliances across Kovilpatti',
+      'Build trusted regional alliances across Kovilpatti & Tirunelveli',
       'Learn customer expansion tactics that work locally and globally',
     ],
   },
@@ -127,7 +127,7 @@ export function WhoShouldAttendSection() {
         <SectionHeader
           eyebrow="Who Should Attend"
           title="Who This Summit Is Built For"
-          subtitle="Explore how each participant group benefits from joining the First Edition in Kovilpatti."
+          subtitle="Explore how each participant group benefits from joining the First Edition across Kovilpatti and Tirunelveli."
           align="center"
           className="mb-10"
         />

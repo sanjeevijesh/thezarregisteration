@@ -11,12 +11,12 @@ const HERO_LINES = [
 ];
 
 const TICKER_ITEMS = [
-  'KOVILPATTI, GET READY FOR A SWEET SHOWDOWN!',
-  '13 DECEMBER 2026',
+  'KOVILPATTI & TIRUNELVELI, GET READY FOR A SWEET SHOWDOWN!',
+  '13 DEC 2026: OSCAR INSTITUTE OF SCIENCE AND MANAGEMENT, KOVILPATTI',
+  '19 DEC 2026: AAR ROYAL PARK, TIRUNELVELI',
   'EXCITING PRIZES AWAIT!',
   'REGISTRATION FEE: ₹100',
   'OPEN TO EVERYONE: HOME BAKERS | PROFESSIONALS | STUDENTS | BAKING ENTHUSIASTS',
-  'OSCAR INSTITUTE OF SCIENCE AND MANAGEMENT, KOVILPATTI',
   'ORGANIZED BY THEZAR EVENTS',
 ];
 
@@ -30,10 +30,6 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
 
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
-
-  const mapQueryUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    cake.venue
-  )}`;
 
   const handleExplore = (e, targetId = '#cake-about') => {
     e.preventDefault();
@@ -53,7 +49,7 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
         >
           <img
             src={heroImage}
-            alt="Cake Competition 2026 celebration cake showcase in Kovilpatti"
+            alt="Cake Competition 2026 celebration cake showcase in Kovilpatti and Tirunelveli"
             loading="eager"
             decoding="sync"
             className="h-full w-full object-cover object-center"
@@ -70,7 +66,7 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
               transition={{ duration: 0.45 }}
               className="mb-3 min-[375px]:mb-4 sm:mb-5 inline-block rounded bg-[#D5B477] px-3.5 sm:px-4 py-1.5 text-[10px] min-[375px]:text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#252329] shadow"
             >
-              {cake.organizer} | Kovilpatti | {cake.date}
+              {cake.organizer} | Kovilpatti (13 Dec) • Tirunelveli (19 Dec)
             </motion.div>
 
             <p className="mb-2 min-[375px]:mb-2.5 sm:mb-3 text-[11px] min-[375px]:text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FFE082]">
@@ -161,32 +157,46 @@ export function CakeHeroSection({ heroImage = '/images/cake-showcase.jpg' }) {
                 <span className="block text-xs font-bold uppercase text-[#842D49] group-hover:underline">
                   When
                 </span>
-                <span className="mt-0.5 block font-serif text-base font-bold text-[#252329]">
-                  {cake.date}
-                </span>
-                <span className="mt-0.5 block text-xs text-[#5C555B]">
-                  {eventConfig.eventDateNumeric} | {cake.edition}
-                </span>
+                <div className="mt-0.5 space-y-1">
+                  {eventConfig.editions.map((ed) => (
+                    <span
+                      key={ed.id}
+                      className="block font-serif text-sm sm:text-[15px] font-bold text-[#252329] leading-snug"
+                    >
+                      {ed.date}{' '}
+                      <span className="font-sans text-xs font-semibold text-[#641C32]">
+                        ({ed.city})
+                      </span>
+                    </span>
+                  ))}
+                </div>
               </div>
             </a>
 
-            <a
-              href={mapQueryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start gap-3 py-5 sm:px-5 transition-colors hover:bg-[#FAF7F0]"
-            >
+            <div className="flex items-start gap-3 py-5 sm:px-5">
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#641C32]" aria-hidden="true" />
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 text-xs font-bold uppercase text-[#842D49] group-hover:underline">
-                  <span>Where</span>
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                <span className="block text-xs font-bold uppercase text-[#842D49]">
+                  Where (2 Venues)
                 </span>
-                <span className="mt-0.5 block font-serif text-sm sm:text-base font-bold text-[#252329] leading-snug">
-                  {cake.venue}
-                </span>
+                <div className="mt-0.5 space-y-1.5">
+                  {eventConfig.editions.map((ed) => (
+                    <a
+                      key={ed.id}
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        ed.venue
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-1 font-serif text-xs sm:text-sm font-bold text-[#252329] leading-snug hover:text-[#641C32]"
+                    >
+                      <span className="group-hover:underline">{ed.venue}</span>
+                      <ArrowUpRight className="mt-0.5 h-3 w-3 shrink-0 text-[#842D49]" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </a>
+            </div>
 
             <a
               href={cake.registrationUrl}

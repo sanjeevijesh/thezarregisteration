@@ -56,7 +56,7 @@ export function CakeFooter({ onNavigateHome }) {
 
             <p className="mt-4 text-sm leading-relaxed text-[#FAF7F0]/80">
               {cake.subtitle} Open to Home Bakers, Professionals, Students, and Baking Enthusiasts
-              in Kovilpatti. Registration Fee: {cake.fee}.
+              in Kovilpatti &amp; Tirunelveli. Registration Fee: {cake.fee}.
             </p>
 
             <p className="mt-4 text-sm font-bold text-[#D5B477]">{cake.tagline}</p>
@@ -114,9 +114,10 @@ export function CakeFooter({ onNavigateHome }) {
             <ul className="mt-4 space-y-3 text-sm text-[#FAF7F0]/85">
               <li className="flex items-start gap-2.5">
                 <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#D5B477]" aria-hidden="true" />
-                <span>
-                  {cake.date} ({eventConfig.eventDateNumeric}) | Entry Fee: {cake.fee}
-                </span>
+                <div className="space-y-1">
+                  <span className="block">13 Dec 2026 (Kovilpatti) | 19 Dec 2026 (Tirunelveli)</span>
+                  <span className="block text-xs text-[#FAF7F0]/70">Entry Fee: {cake.fee}</span>
+                </div>
               </li>
 
               <li className="flex items-start gap-2.5">
@@ -149,7 +150,13 @@ export function CakeFooter({ onNavigateHome }) {
 
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D5B477]" aria-hidden="true" />
-                <span>{cake.venue}</span>
+                <div className="space-y-1">
+                  {eventConfig.editions.map((ed) => (
+                    <span key={ed.id} className="block">
+                      {ed.venue}
+                    </span>
+                  ))}
+                </div>
               </li>
             </ul>
           </div>
@@ -162,7 +169,7 @@ export function CakeFooter({ onNavigateHome }) {
 
             <div className="mt-4 space-y-2 text-sm text-[#FAF7F0]/85">
               <p>
-                <strong className="text-[#D5B477]">Venue Partner:</strong>{' '}
+                <strong className="text-[#D5B477]">Venue Partners:</strong>{' '}
                 {eventConfig.partners.venuePartner}
               </p>
               <p>

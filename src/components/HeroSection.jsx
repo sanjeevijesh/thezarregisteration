@@ -13,11 +13,12 @@ const HERO_HEADLINE_LINES = [
 const TICKER_ITEMS = [
   `${eventConfig.organizer} PRESENTS`,
   eventConfig.edition.toUpperCase(),
-  '13 DECEMBER 2026',
-  'KOVILPATTI | கோவில்பட்டி',
+  '13 DEC 2026: KOVILPATTI | கோவில்பட்டி',
+  'OSCAR INSTITUTE OF SCIENCE AND MANAGEMENT, KOVILPATTI',
+  '19 DEC 2026: TIRUNELVELI | திருநெல்வேலி',
+  'AAR ROYAL PARK, TIRUNELVELI',
   'FREE ENTRY | அனுமதி இலவசம்',
   'PRE-REGISTRATION MANDATORY | முன்பதிவு கட்டாயம்',
-  'OSCAR INSTITUTE OF SCIENCE AND MANAGEMENT',
   "LET'S GROW TOGETHER!",
 ];
 
@@ -38,10 +39,6 @@ export function HeroSection() {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
-
-  const mapQueryUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    eventConfig.venue
-  )}`;
 
   return (
     <section ref={heroRef} id="home" className="relative w-full bg-[#641C32] text-[#FAF7F0]">
@@ -70,8 +67,7 @@ export function HeroSection() {
               transition={{ duration: 0.45 }}
               className="mb-3 min-[375px]:mb-4 sm:mb-5 inline-block rounded bg-[#D5B477] px-3.5 sm:px-4 py-1.5 text-[10px] min-[375px]:text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#252329] shadow"
             >
-              {eventConfig.organizer} Presents | {eventConfig.edition} |{' '}
-              <span className="font-tamil">கோவில்பட்டி</span>
+              {eventConfig.organizer} Presents | Kovilpatti (13 Dec) • Tirunelveli (19 Dec)
             </motion.div>
 
             <p className="mb-2 min-[375px]:mb-2.5 sm:mb-3 text-[11px] min-[375px]:text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FAF7F0]/90">
@@ -162,32 +158,46 @@ export function HeroSection() {
                 <span className="block text-xs font-bold uppercase text-[#842D49] group-hover:underline">
                   When
                 </span>
-                <span className="mt-0.5 block font-serif text-base font-bold text-[#252329]">
-                  {eventConfig.eventDate}
-                </span>
-                <span className="mt-0.5 block text-xs text-[#5C555B]">
-                  {eventConfig.eventDateNumeric} | {eventConfig.edition}
-                </span>
+                <div className="mt-0.5 space-y-1">
+                  {eventConfig.editions.map((ed) => (
+                    <span
+                      key={ed.id}
+                      className="block font-serif text-sm sm:text-[15px] font-bold text-[#252329] leading-snug"
+                    >
+                      {ed.date}{' '}
+                      <span className="font-sans text-xs font-semibold text-[#641C32]">
+                        ({ed.city})
+                      </span>
+                    </span>
+                  ))}
+                </div>
               </div>
             </a>
 
-            <a
-              href={mapQueryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start gap-3 py-5 sm:px-5 transition-colors hover:bg-[#FAF7F0]"
-            >
+            <div className="flex items-start gap-3 py-5 sm:px-5">
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#641C32]" aria-hidden="true" />
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 text-xs font-bold uppercase text-[#842D49] group-hover:underline">
-                  <span>Where</span>
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                <span className="block text-xs font-bold uppercase text-[#842D49]">
+                  Where (2 Venues)
                 </span>
-                <span className="mt-0.5 block font-serif text-sm sm:text-base font-bold text-[#252329] leading-snug">
-                  {eventConfig.venue}
-                </span>
+                <div className="mt-0.5 space-y-1.5">
+                  {eventConfig.editions.map((ed) => (
+                    <a
+                      key={ed.id}
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        ed.venue
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-1 font-serif text-xs sm:text-sm font-bold text-[#252329] leading-snug hover:text-[#641C32]"
+                    >
+                      <span className="group-hover:underline">{ed.venue}</span>
+                      <ArrowUpRight className="mt-0.5 h-3 w-3 shrink-0 text-[#842D49]" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </a>
+            </div>
 
             <a
               href={eventConfig.registrationUrl}

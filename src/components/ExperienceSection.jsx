@@ -42,7 +42,7 @@ const GALLERY_ITEMS = [
   },
   {
     src: '/images/cake-showcase.jpg',
-    alt: 'Co-hosted Cake Competition celebration highlight at the Kovilpatti venue',
+    alt: 'Co-hosted Cake Competition celebration highlight across Kovilpatti and Tirunelveli venues',
     caption: 'Co-Hosted Celebration',
     category: 'Cake Competition 2026',
     imgPosition: 'object-center',

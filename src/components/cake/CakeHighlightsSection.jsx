@@ -10,9 +10,9 @@ const CAKE_HIGHLIGHTS = [
     id: 'stage',
     num: '01',
     title: 'Showcase Your Talent on Stage',
-    summary: 'Bring your creativity to the stage before an enthusiastic Kovilpatti crowd.',
+    summary: 'Bring your creativity to the stage before enthusiastic Kovilpatti & Tirunelveli crowds.',
     detail:
-      'Present your handcrafted cake creation in a dedicated showcase arena at Oscar Institute of Science and Management. Let your design, flavour artistry, and attention to detail stand out live.',
+      'Present your handcrafted cake creation in a dedicated showcase arena at Oscar Institute of Science and Management (Kovilpatti) and AAR Royal Park (Tirunelveli). Let your design, flavour artistry, and attention to detail stand out live.',
     outcome: 'Gain visibility for your baking skill in front of fellow creators and guests.',
     image: '/images/cake-showcase.jpg',
     alt: 'Artisanal chocolate drip celebration cake topped with fresh berries',
@@ -37,7 +37,7 @@ const CAKE_HIGHLIGHTS = [
     summary: 'Simple registration fee open to Home Bakers, Professionals, Students & Enthusiasts.',
     detail:
       'With an inclusive registration fee of ₹100, Cake Competition 2026 welcomes aspiring young bakers, seasoned professionals, and creative enthusiasts alike to step forward and participate.',
-    outcome: 'Register online in seconds and secure your spot for 13 December 2026.',
+    outcome: 'Register online in seconds and secure your spot for 13 Dec (Kovilpatti) or 19 Dec 2026 (Tirunelveli).',
     image: '/images/cake-3.jpg',
     alt: 'Baker finishing a chocolate mousse drip cake with fresh strawberries and berries',
     imgPosition: 'object-center',
@@ -46,7 +46,7 @@ const CAKE_HIGHLIGHTS = [
     id: 'community',
     num: '04',
     title: 'Co-Hosted With Women Entrepreneurs Meetup 2026',
-    summary: 'Connect with founders, potential buyers, and Kovilpatti business leaders.',
+    summary: 'Connect with founders, potential buyers, and Kovilpatti & Tirunelveli business leaders.',
     detail:
       'Hosted on the same day and venue as the Women Entrepreneurs Meetup 2026 by Thezar Events, bakers gain a rare chance to network with entrepreneurs, promote custom cake brands, and spark orders.',
     outcome: 'Turn your passion for baking into lasting community connections and orders.',

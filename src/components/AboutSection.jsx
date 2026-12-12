@@ -43,10 +43,12 @@ export function AboutSection() {
               </p>
 
               <p>
-                Presented by <strong>{eventConfig.organizer}</strong> in{' '}
-                <strong>Kovilpatti</strong>, the Women&apos;s Entrepreneurship Meet brings together
-                women entrepreneurs, professionals, innovators, and aspiring founders under one roof
-                to exchange ideas, connect, and grow together.
+                Presented by <strong>{eventConfig.organizer}</strong> across{' '}
+                <strong>Kovilpatti</strong> (13 December 2026 at Oscar Institute of Science and
+                Management) and <strong>Tirunelveli</strong> (19 December 2026 at AAR Royal Park),
+                the Women&apos;s Entrepreneurship Meet brings together women entrepreneurs,
+                professionals, innovators, and aspiring founders under one roof to exchange ideas,
+                connect, and grow together.
               </p>
             </div>
 
